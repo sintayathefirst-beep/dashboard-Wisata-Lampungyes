@@ -34,7 +34,7 @@ def pasang_background():
 # ---------- DATA ----------
 @st.cache_data
 def muat_data():
-    d = pd.read_excel(ROOT / "data" / "data_rating.xlsx", header=2).iloc[:, 1:4]
+    d = pd.read_excel(ROOT / "data_rating.xlsx",header=2).iloc[:, 1:4]
     d.columns = ["wilayah", "tempat", "mentah"]
     x = d.mentah.astype(str).str.extract(r"^\s*([\d.,]+)\s*\(\s*([\d.,]+)\s*(rbu)?\s*\)")
     rating = pd.to_numeric(x[0].str.replace(",", "."), errors="coerce")
